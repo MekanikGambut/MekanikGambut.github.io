@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mekanik Gambut – Aplikasi Sederhana untuk Rumah, Toko &amp; Bengkel</title>
+  <meta name="description" content="Kumpulan aplikasi Android dan Windows buatan Mekanik Gambut: KalenderLunar, MG POS, MG Player Pro, MG Service, MG DNS, MG ECU Scanner Pro, dan ClipBridge." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #d64533;
+      --red-deep: #8f1d12;
+      --bg:       #0b0b0c;
+      --bg-2:     #121214;
+      --card:     #17171a;
+      --border:   #26262b;
+      --text:     #e6e6e8;
+      --muted:    #9a9aa2;
+      --white:    #ffffff;
+      --radius:   16px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,11,12,.85);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+    nav img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--red); object-fit: cover; }
+    nav .brand { font-weight: 700; color: var(--white); text-decoration: none; font-size: 1.05rem; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin-left: auto; }
+    nav ul a { text-decoration: none; font-size: .86rem; color: var(--muted); font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: var(--white); }
+    @media (max-width: 640px) { nav ul { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(600px 300px at 15% 0%, rgba(214,69,51,.28), transparent 70%),
+        radial-gradient(500px 260px at 95% 100%, rgba(214,69,51,.12), transparent 70%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--red); background: rgba(214,69,51,.1); border: 1px solid rgba(214,69,51,.3);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; font-weight: 800;
+      color: var(--white); margin: 18px 0 14px; letter-spacing: -.02em;
+    }
+    .hero h1 em { font-style: normal; color: var(--red); }
+    .hero p.lead { color: var(--muted); font-size: 1rem; max-width: 520px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 600; font-size: .9rem; text-decoration: none;
+      padding: 12px 22px; border-radius: 10px; transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: #e2523f; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--white); }
+    .btn-ghost:hover { border-color: var(--red); }
+    .hero-logo { display: flex; justify-content: center; }
+    .hero-logo img {
+      width: min(260px, 70vw); aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+      border: 4px solid var(--red);
+      box-shadow: 0 0 0 10px rgba(214,69,51,.08), 0 20px 60px rgba(214,69,51,.35);
+    }
+    .stats { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+    .stats b { display: block; font-size: 1.5rem; color: var(--white); font-weight: 700; line-height: 1.2; }
+    .stats span { font-size: .78rem; color: var(--muted); }
+    @media (max-width: 760px) {
+      .hero { padding: 48px 0; text-align: center; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero-logo { order: -1; }
+      .hero-logo img { width: 150px; }
+      .hero p.lead { margin: 0 auto; }
+      .hero-cta, .stats { justify-content: center; }
+    }
+
+    /* ── SECTION ── */
+    section.block { padding: 72px 0; }
+    section.block + section.block { border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: var(--white); letter-spacing: -.01em; }
+    .sec-head p { color: var(--muted); margin-top: 6px; max-width: 620px; font-size: .95rem; }
+
+    /* ── FILTER ── */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filters button {
+      font: inherit; font-size: .82rem; font-weight: 500; cursor: pointer;
+      background: var(--card); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px;
+      transition: all .2s;
+    }
+    .filters button:hover { color: var(--white); }
+    .filters button.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* ── APP GRID ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
+    .app {
+      --accent: var(--red);
+      position: relative; display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .app::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent);
+    }
+    .app:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); transform: translateY(-3px); }
+    .app.hide { display: none; }
+    .app-top { display: flex; align-items: flex-start; gap: 14px; }
+    .app-icon {
+      width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.55rem;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 35%, #000));
+    }
+    .app h3 { font-size: 1.05rem; color: var(--white); font-weight: 700; line-height: 1.3; }
+    .app .sub { font-size: .78rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .chip {
+      font-size: .68rem; font-weight: 600; letter-spacing: .02em;
+      padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
+      white-space: nowrap;
+    }
+    .chip.ok   { color: #5fd38a; border-color: rgba(95,211,138,.35); background: rgba(95,211,138,.08); }
+    .chip.dev  { color: #f0b34a; border-color: rgba(240,179,74,.35); background: rgba(240,179,74,.08); }
+    .chip.soon { color: #6fb3ff; border-color: rgba(111,179,255,.35); background: rgba(111,179,255,.08); }
+    .chip.priv { color: #b9b9c4; border-color: rgba(185,185,196,.3);  background: rgba(185,185,196,.06); }
+    .app p.desc { font-size: .86rem; margin-top: 14px; color: var(--text); }
+    .app ul {
+      list-style: none; margin-top: 14px; display: grid; gap: 6px; flex: 1;
+    }
+    .app li { font-size: .8rem; padding-left: 22px; position: relative; color: var(--text); }
+    .app li::before {
+      content: ""; position: absolute; left: 2px; top: .45em;
+      width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
+    }
+    .tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .tech span { font-size: .68rem; color: var(--muted); }
+    .tech span + span::before { content: "·"; margin-right: 6px; }
+    .note { font-size: .74rem; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+    .a-kalender { --accent: #e0483a; }
+    .a-pos      { --accent: #27a35a; }
+    .a-player   { --accent: #9b51e0; }
+    .a-service  { --accent: #2f80ed; }
+    .a-dns      { --accent: #13a8a8; }
+    .a-ecu      { --accent: #e67e22; }
+    .a-clip     { --accent: #c0a020; }
+
+    /* ── STORY ── */
+    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .story p { color: var(--text); font-size: .95rem; }
+    .story p + p { margin-top: 14px; }
+    .values { display: grid; gap: 14px; }
+    .value {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .value .ic { font-size: 1.3rem; line-height: 1; }
+    .value b { color: var(--white); font-size: .92rem; display: block; }
+    .value span { color: var(--muted); font-size: .82rem; }
+    @media (max-width: 760px) { .story { grid-template-columns: 1fr; } }
+
+    /* ── CONTACT ── */
+    .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .contact {
+      display: flex; align-items: center; gap: 14px; text-decoration: none;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; transition: border-color .2s, transform .2s;
+    }
+    .contact:hover { border-color: var(--red); transform: translateY(-2px); }
+    .contact .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+    .contact .ic svg { width: 22px; height: 22px; fill: currentColor; }
+    .ic-mail { background: #1d3557; color: #8fc1ff; }
+    .ic-wa   { background: #12372a; color: #25d366; }
+    .ic-yt   { background: #3d1515; color: #ff4e45; }
+    .contact small { display: block; font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .contact strong { display: block; font-size: .9rem; color: var(--white); font-weight: 600; word-break: break-all; }
+
+    .tutorial {
+      margin-top: 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      background: linear-gradient(120deg, rgba(214,69,51,.18), rgba(214,69,51,.03));
+      border: 1px solid rgba(214,69,51,.35); border-radius: var(--radius); padding: 22px;
+    }
+    .tutorial .play {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--red);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .tutorial .play svg { width: 20px; height: 20px; fill: #fff; margin-left: 3px; }
+    .tutorial div.t { flex: 1; min-width: 200px; }
+    .tutorial b { color: var(--white); display: block; }
+    .tutorial span { color: var(--muted); font-size: .85rem; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 28px 0; background: var(--bg-2); }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer p { font-size: .78rem; color: var(--muted); }
+    footer p b { color: var(--red); font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="wrap">
+      <img src="logo.png" alt="" />
+      <a class="brand" href="#">Mekanik Gambut</a>
+      <ul>
+        <li><a href="#aplikasi">Aplikasi</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">🔧 Dari bengkel, untuk sehari-hari</span>
+        <h1>Aplikasi <em>sederhana</em> untuk rumah, toko &amp; bengkel.</h1>
+        <p class="lead">
+          Mekanik Gambut membuat aplikasi Android dan Windows yang ringan, bisa jalan tanpa internet,
+          dan lahir dari kebutuhan nyata, bukan sekadar fitur.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#aplikasi">Lihat semua aplikasi →</a>
+          <a class="btn btn-ghost" href="https://youtube.com/@MekanikGambut" target="_blank" rel="noopener">▶ Kanal YouTube</a>
+        </div>
+        <div class="stats">
+          <div><b>7</b><span>aplikasi dirancang</span></div>
+          <div><b>Android + Windows</b><span>dua platform</span></div>
+          <div><b>Offline-first</b><span>tetap jalan tanpa sinyal</span></div>
+        </div>
+      </div>
+      <div class="hero-logo"><img src="logo.png" alt="Logo Mekanik Gambut" /></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- APLIKASI -->
+    <section class="block" id="aplikasi">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Aplikasi Kami</h2>
+          <p>Semua aplikasi yang sedang dan sudah dirancang. Setiap aplikasi punya tautan kembali ke halaman ini di menu <b>Tentang</b>.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Saring aplikasi">
+          <button class="active" data-f="semua">Semua</button>
+          <button data-f="android">Android</button>
+          <button data-f="windows">Windows</button>
+        </div>
+
+        <div class="grid">
+
+          <!-- KALENDER LUNAR -->
+          <article class="app a-kalender" id="kalenderlunar" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">🗓️</div>
+              <div><h3>KalenderLunar</h3><div class="sub">Kalender Imlek &amp; Gregorian</div></div>
+            </div>
+            <div class="chips"><span class="chip ok">Tersedia</span><span class="chip">Android</span></div>
+            <p class="desc">Berawal dari susahnya membaca penanggalan Mandarin. Kalender ganda yang praktis untuk keluarga.</p>
+            <ul>
+              <li>Tanggal Imlek &amp; Gregorian berdampingan</li>
+              <li>Pengingat ulang tahun</li>
+              <li>Hari libur nasional</li>
+              <li>Kalkulator shio &amp; zodiak Tionghoa</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Jetpack Compose</span></div>
+          </article>
+
+          <!-- MG POS -->
+          <article class="app a-pos" id="mg-pos" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">🧾</div>
+              <div><h3>MG POS</h3><div class="sub">Kasir · Stok · Keuangan</div></div>
+            </div>
+            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Android</span></div>
+            <p class="desc">Lahir dari toko pupuk keluarga: satu aplikasi untuk kasir, gudang, dan pembukuan, tetap jalan tanpa internet.</p>
+            <ul>
+              <li>Kasir cepat &amp; cetak struk</li>
+              <li>Stok opname, transfer &amp; pecah stok</li>
+              <li>Pembelian, retur, dan supplier</li>
+              <li>Hutang &amp; piutang pelanggan</li>
+              <li>Laporan penjualan &amp; analisa</li>
+              <li>Multi-cabang dengan hak akses</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Room</span><span>Sinkron cloud</span></div>
+          </article>
+
+          <!-- MG PLAYER PRO -->
+          <article class="app a-player" id="mg-player-pro" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">🎧</div>
+              <div><h3>MG Player Pro</h3><div class="sub">Musik · Video · Playlist</div></div>
+            </div>
+            <div class="chips"><span class="chip priv">Pemakaian pribadi</span><span class="chip">Android</span></div>
+            <p class="desc">Pemutar musik dan video untuk keluarga di rumah, di HP maupun tablet, termasuk perangkat tanpa layanan Google.</p>
+            <ul>
+              <li>Putar di latar belakang &amp; layar kunci</li>
+              <li>Pustaka &amp; playlist dengan urutan bebas</li>
+              <li>Simpan untuk diputar offline</li>
+              <li>Mode video &amp; layar penuh</li>
+              <li>Tema warna yang bisa diatur</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Media3</span><span>Tanpa Google Play Services</span></div>
+            <div class="note">Dibuat untuk keluarga sendiri, tidak didistribusikan ke publik.</div>
+          </article>
+
+          <!-- MG SERVICE -->
+          <article class="app a-service" id="mg-service" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">🛵</div>
+              <div><h3>MG Service</h3><div class="sub">Catatan servis kendaraan keluarga</div></div>
+            </div>
+            <div class="chips"><span class="chip soon">Segera hadir</span><span class="chip">Android</span></div>
+            <p class="desc">Buku servis digital untuk motor dan mobil keluarga, lengkap dengan pengingat agar tidak ada jadwal yang terlewat.</p>
+            <ul>
+              <li>Riwayat servis, sparepart, biaya &amp; foto nota</li>
+              <li>Catatan KM &amp; perkiraan sisa umur oli</li>
+              <li>Pengingat SIM, pajak, STNK &amp; ganti oli</li>
+              <li>Satu akun untuk seluruh keluarga</li>
+              <li>Bengkel langganan mencatat lewat scan QR</li>
+              <li>8 pilihan tampilan</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Sinkron cloud</span></div>
+          </article>
+
+          <!-- MG DNS -->
+          <article class="app a-dns" id="mg-dns" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">🛡️</div>
+              <div><h3>MG DNS</h3><div class="sub">Pengatur DNS Pribadi</div></div>
+            </div>
+            <div class="chips"><span class="chip soon">Segera hadir</span><span class="chip">Android</span></div>
+            <p class="desc">Pilih DNS tercepat yang benar-benar memblokir iklan, tanpa aplikasi VPN dan tanpa ribet ke menu setelan.</p>
+            <ul>
+              <li>Uji kecepatan DNS-over-TLS</li>
+              <li>Pemeriksaan pemblokiran iklan</li>
+              <li>Otomatis pindah ke DNS tercepat</li>
+              <li>Cadangan saat semua DNS gagal</li>
+              <li>Daftar DNS bisa diperbarui dari URL</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>DNS-over-TLS</span></div>
+          </article>
+
+          <!-- MG ECU SCANNER PRO -->
+          <article class="app a-ecu" id="mg-ecu-scanner-pro" data-p="windows">
+            <div class="app-top">
+              <div class="app-icon">🏍️</div>
+              <div><h3>MG ECU Scanner Pro</h3><div class="sub">Diagnosa &amp; remap ECU Honda/Yamaha</div></div>
+            </div>
+            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Windows</span></div>
+            <p class="desc">Dari meja bengkel ke laptop: baca isi "otak" motor injeksi lewat kabel diagnosa, temukan kerusakan, lalu setel ulang peta mesin.</p>
+            <ul>
+              <li>Scan realtime: RPM, suhu, MAP, IAT, injeksi, pengapian, O2</li>
+              <li>Cek &amp; hapus kode kerusakan (DTC)</li>
+              <li>Remap dari file .BIN + .XDF</li>
+              <li>Editor peta: tabel, heatmap &amp; grafik 3D</li>
+              <li>Ubah massal &amp; urungkan (Ctrl+Z)</li>
+              <li>Smart Key: Keihin, Shindengen, YMIS</li>
+            </ul>
+            <div class="tech"><span>C#</span><span>WPF</span><span>.NET 8</span></div>
+            <div class="note">Info rilis diumumkan di kanal YouTube Mekanik Gambut.</div>
+          </article>
+
+          <!-- CLIPBRIDGE -->
+          <article class="app a-clip" id="clipbridge" data-p="windows">
+            <div class="app-top">
+              <div class="app-icon">🔗</div>
+              <div><h3>ClipBridge</h3><div class="sub">Jembatan clipboard HP ↔ PC</div></div>
+            </div>
+            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Windows</span></div>
+            <p class="desc">Tukar teks, foto, dan berkas antara HP dan PC lewat WiFi yang sama. Di HP cukup buka browser, tidak perlu pasang aplikasi.</p>
+            <ul>
+              <li>Teks dari HP langsung masuk Clipboard Windows</li>
+              <li>Foto tersimpan &amp; siap Ctrl+V</li>
+              <li>Kirim clipboard PC ke HP dengan satu tombol</li>
+              <li>Mode pantau clipboard otomatis</li>
+              <li>Teks tersimpan permanen</li>
+            </ul>
+            <div class="tech"><span>C#</span><span>ASP.NET Core</span><span>SignalR</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="block" id="tentang">
+      <div class="wrap">
+        <div class="sec-head"><h2>Tentang Mekanik Gambut</h2></div>
+        <div class="story">
+          <div>
+            <p>
+              Mekanik Gambut berawal dari seorang mekanik bengkel lulusan S.Kom yang suka mengulik kode di waktu senggang.
+              Aplikasi pertamanya, <b>KalenderLunar</b>, lahir dari kebutuhan pribadi: susah membaca penanggalan Mandarin.
+            </p>
+            <p>
+              Dari situ, kebutuhan nyata di toko, di rumah, dan di bengkel melahirkan aplikasi berikutnya:
+              MG POS untuk usaha keluarga, MG Player Pro dan MG Service untuk di rumah, MG DNS untuk internet yang lebih bersih,
+              serta MG ECU Scanner Pro dan ClipBridge untuk laptop bengkel.
+            </p>
+          </div>
+          <div class="values">
+            <div class="value"><div class="ic">📴</div><div><b>Offline dulu</b><span>Data tersimpan di perangkat, tetap jalan saat sinyal hilang.</span></div></div>
+            <div class="value"><div class="ic">🪶</div><div><b>Ringan &amp; sederhana</b><span>Tampilan lugas, langsung ke fungsi yang dibutuhkan.</span></div></div>
+            <div class="value"><div class="ic">🧪</div><div><b>Diuji di lapangan</b><span>Dipakai sendiri setiap hari di HP, tablet, dan laptop bengkel.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="block" id="kontak">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Dukungan &amp; Kontak</h2>
+          <p>Punya pertanyaan, kritik, atau saran seputar aplikasi kami? Hubungi lewat salah satu kontak di bawah ini.</p>
+        </div>
+
+        <div class="contacts">
+          <a class="contact" href="mailto:naldi.wr@gmail.com">
+            <div class="ic ic-mail"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></div>
+            <div><small>Email</small><strong>naldi.wr@gmail.com</strong></div>
+          </a>
+          <a class="contact" href="https://wa.me/6287788762989" target="_blank" rel="noopener">
+            <div class="ic ic-wa"><svg viewBox="0 0 32 32"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.824.736 5.474 2.021 7.774L0 32l8.476-2.217A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.788-1.858l-.487-.29-5.03 1.317 1.34-4.896-.318-.502A13.272 13.272 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.273-9.958c-.397-.199-2.352-1.16-2.717-1.293-.366-.132-.632-.198-.898.199-.266.397-1.03 1.293-1.263 1.559-.233.265-.465.298-.862.1-.397-.2-1.676-.618-3.192-1.97-1.18-1.052-1.977-2.35-2.209-2.747-.232-.397-.025-.612.175-.81.18-.179.397-.465.596-.697.198-.233.265-.398.397-.664.133-.265.066-.498-.033-.697-.1-.199-.898-2.165-1.23-2.963-.325-.778-.655-.673-.898-.685l-.765-.013c-.265 0-.697.1-1.063.498s-1.396 1.364-1.396 3.328 1.43 3.86 1.629 4.125c.199.265 2.815 4.298 6.82 6.028.954.412 1.698.658 2.279.842.957.305 1.828.262 2.516.159.767-.115 2.352-.961 2.685-1.889.332-.928.332-1.723.232-1.889-.099-.165-.365-.265-.762-.464z"/></svg></div>
+            <div><small>WhatsApp</small><strong>+62 877-8876-2989</strong></div>
+          </a>
+          <a class="contact" href="https://youtube.com/@MekanikGambut" target="_blank" rel="noopener">
+            <div class="ic ic-yt"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></div>
+            <div><small>YouTube</small><strong>@MekanikGambut</strong></div>
+          </a>
+        </div>
+
+        <div class="tutorial">
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+          <div class="t">
+            <b>Video tutorial</b>
+            <span>Panduan lengkap KalenderLunar dan aplikasi lainnya ada di kanal YouTube Mekanik Gambut.</span>
+          </div>
+          <a class="btn btn-primary" href="https://youtube.com/@MekanikGambut" target="_blank" rel="noopener">Tonton</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2025–2026 <b>Mekanik Gambut</b> · Made with ❤️ in Indonesia</p>
+      <p>Kotlin · Jetpack Compose · C# .NET</p>
+    </div>
+  </footer>
+
+  <script>
+    // Saring kartu aplikasi per platform.
+    document.querySelectorAll('.filters button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filters button').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.dataset.f;
+        document.querySelectorAll('.app').forEach(function (a) {
+          a.classList.toggle('hide', f !== 'semua' && a.dataset.p !== f);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
