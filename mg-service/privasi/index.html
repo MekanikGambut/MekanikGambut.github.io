@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi MG Service</title>
+<style>
+  :root { --bg: #ffffff; --teks: #1d1b22; --redup: #5c5866; --garis: #e3e0ea; --aksen: #c8372f; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121116; --teks: #ecebf0; --redup: #a9a5b3; --garis: #2c2a33; --aksen: #ff6a5f; } }
+  body { margin: 0; background: var(--bg); color: var(--teks); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--garis); }
+  p, li { max-width: 68ch; }
+  .redup { color: var(--redup); font-size: .92rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--garis); }
+  a { color: var(--aksen); }
+</style>
+</head>
+<body>
+<main>
+<h1>Kebijakan Privasi MG Service</h1>
+<p class="redup">Berlaku sejak 1 Oktober 2026 · Diperbarui 21 November 2026 · Pengembang: Mekanik Gambut · Kontak: <a href="mailto:naldi.wr@gmail.com">naldi.wr@gmail.com</a></p>
+
+<p>MG Service adalah aplikasi pencatatan kendaraan keluarga: riwayat servis, catatan KM, pajak/STNK, masa berlaku SIM, dan pengingatnya. Halaman ini menjelaskan data apa yang disimpan, di mana, siapa yang bisa melihatnya, dan cara menghapusnya.</p>
+
+<h2>Ringkasnya</h2>
+<ul>
+  <li>Semua catatan disimpan <strong>di HP Anda</strong>. Aplikasi tetap jalan tanpa internet.</li>
+  <li>Kalau Anda masuk dengan akun (email, Google, atau Facebook), catatan <strong>teks</strong> disalin ke server supaya bisa dibuka di HP lain. <strong>Foto</strong> hanya ikut ke server kalau Cloud dibuka dengan kode referal.</li>
+  <li>Kami <strong>tidak menjual</strong> data, tidak memasang iklan, dan tidak meminta NIK.</li>
+  <li>Data hanya dibagikan ke <strong>bengkel</strong> yang Anda pilih sendiri, per kendaraan, dan bisa diputus kapan saja.</li>
+  <li>Akun dan seluruh datanya bisa dihapus dari dalam aplikasi: <em>Akun → Hapus akun</em>.</li>
+</ul>
+
+<h2>Data yang disimpan</h2>
+<table>
+  <tr><th>Jenis</th><th>Isinya</th><th>Wajib?</th></tr>
+  <tr><td>Akun</td><td>Nama dan alamat email; password disimpan oleh Firebase Authentication (kami tidak bisa melihatnya). Di HP disimpan sidik password (bcrypt) untuk masuk tanpa internet. Kalau Anda memilih <strong>Lanjutkan dengan Google</strong> atau <strong>Facebook</strong>, kami hanya menerima nama dan alamat email dari akun itu; tidak ada password yang disimpan di aplikasi, dan kami tidak membaca teman, kiriman, atau data lain dari akun tersebut.</td><td>Wajib untuk akun Cloud</td></tr>
+  <tr><td>Kendaraan &amp; servis</td><td>Jenis, merek, model, tahun, warna, nopol, KM, riwayat servis, sparepart, biaya, catatan, jadwal perawatan.</td><td>Nopol, warna, biaya, catatan: opsional</td></tr>
+  <tr><td>Dokumen</td><td>Golongan SIM dan tanggal berlaku; tanggal pajak/STNK; riwayat perpanjangan. Nomor SIM opsional. <strong>Tidak ada NIK.</strong></td><td>Tanggal berlaku: wajib untuk pengingat</td></tr>
+  <tr><td>Anggota keluarga</td><td>Nama dan hubungan (Saya, Pasangan, Anak, ...). Anggota adalah data, bukan akun login.</td><td>Opsional</td></tr>
+  <tr><td>Foto</td><td>Foto servis, nota, SIM/STNK, dan kendaraan yang Anda ambil sendiri. Foto diproses ulang di HP sehingga <strong>info lokasi GPS (EXIF) terbuang</strong>.</td><td>Opsional</td></tr>
+  <tr><td>Perangkat</td><td>ID acak buatan aplikasi, nama panggilan HP (mis. "HP Ibu"), model HP, versi aplikasi, waktu terakhir aktif. <strong>Tanpa</strong> IMEI, nomor seri, atau ID iklan.</td><td>Otomatis</td></tr>
+  <tr><td>Riwayat perubahan</td><td>Siapa (HP mana) yang membuat atau mengubah catatan dan kapan.</td><td>Otomatis</td></tr>
+</table>
+<p>Aplikasi meminta izin <strong>kamera</strong> hanya untuk memindai QR bengkel, dan izin <strong>notifikasi</strong> untuk pengingat. Foto diambil lewat aplikasi kamera bawaan atau pemilih foto Android, tanpa izin akses seluruh galeri.</p>
+
+<h2>Di mana data disimpan</h2>
+<ul>
+  <li><strong>Di HP:</strong> penyimpanan internal aplikasi, tidak terlihat aplikasi lain dan tidak muncul di Galeri. Backup otomatis Android dimatikan.</li>
+  <li><strong>Di server (Cloud):</strong> Google Firebase (Firestore), lokasi <strong>Jakarta (asia-southeast2)</strong>. Setiap akun hanya bisa membaca dan menulis datanya sendiri; aturan ini ditegakkan di server, bukan hanya di aplikasi.</li>
+  <li><strong>Backup lokal:</strong> kalau Anda membuat file backup (ZIP), file itu disimpan di tempat yang Anda pilih sendiri (folder HP, Google Drive, flashdisk). Kami tidak menerima salinannya.</li>
+</ul>
+
+<h2>Berbagi data dengan bengkel</h2>
+<p>Fitur ini hanya aktif kalau Anda memindai QR (atau mengetik kode) dari bengkel yang memakai MG Service, lalu <strong>mencentang sendiri</strong> kendaraan yang dibagikan.</p>
+<ul>
+  <li><strong>Bengkel bisa melihat:</strong> jenis, merek, model, tahun, warna, dan nopol kendaraan yang dicentang; nama akun Anda; riwayat servis kendaraan itu sebatas tanggal, KM, dan nama pekerjaan; nota yang dibuat bengkel itu sendiri.</li>
+  <li><strong>Bengkel tidak bisa melihat:</strong> harga, foto, dan catatan servis di tempat lain; SIM, pajak, STNK, anggota keluarga; catatan KM harian; kendaraan yang tidak dicentang.</li>
+  <li>Bengkel dapat mencatat nota servis (pekerjaan, sparepart, biaya, foto) untuk kendaraan itu, dan nota tersebut masuk ke aplikasi Anda.</li>
+  <li><strong>Putuskan</strong> kapan saja di <em>Akun → Bengkel terhubung</em>: akses bengkel langsung berhenti. Nota yang sudah dicatat tetap tersimpan di aplikasi Anda.</li>
+</ul>
+
+<h2>Pihak ketiga</h2>
+<p>Kami memakai layanan Google Firebase (Authentication dan Firestore) untuk akun dan sinkronisasi, dan ML Kit (berjalan di HP, tanpa mengirim gambar ke server) untuk membaca QR. Kebijakan privasi Google berlaku untuk layanan tersebut. Tidak ada SDK iklan atau analitik.</p>
+<ul>
+  <li><strong>Masuk dengan Google</strong> (Google Credential Manager) dan <strong>Masuk dengan Facebook</strong> (Meta) hanya dipakai kalau Anda memilihnya. Penyedia itu memastikan identitas Anda lalu memberi kami nama dan email. Kebijakan privasi <a href="https://policies.google.com/privacy">Google</a> dan <a href="https://www.facebook.com/privacy/policy/">Meta</a> berlaku untuk proses masuk tersebut.</li>
+  <li>SDK Facebook diatur <strong>tanpa</strong> pencatatan aktivitas aplikasi otomatis dan <strong>tanpa</strong> ID iklan, dan baru aktif saat Anda mengetuk tombol Facebook. Pengguna yang tidak memilih Facebook tidak terhubung ke server Facebook.</li>
+  <li><strong>Firebase App Check</strong> (memakai Google Play Integrity) memeriksa bahwa permintaan ke server datang dari aplikasi MG Service asli, untuk mencegah penyalahgunaan seperti tebak-tebakan password otomatis.</li>
+</ul>
+
+<h2>Berapa lama disimpan &amp; cara menghapus</h2>
+<ul>
+  <li>Data disimpan selama akun aktif. Catatan yang Anda hapus ditandai terhapus agar ikut terhapus di HP lain.</li>
+  <li><strong>Hapus akun dari aplikasi:</strong> <em>Akun → Hapus akun</em>. Semua data di server (catatan, foto, kartu kendaraan yang dibagikan) dihapus, akun login dihapus, lalu data di HP itu dihapus. Tidak bisa dibatalkan.</li>
+  <li><strong>Tanpa aplikasi:</strong> kirim permintaan ke <a href="mailto:naldi.wr@gmail.com?subject=Hapus%20akun%20MG%20Service">naldi.wr@gmail.com</a> dari email akun Anda. Lihat <a href="../hapus-akun/">cara menghapus akun</a>.</li>
+  <li>Nota yang dibuat bengkel untuk kendaraan Anda adalah catatan milik Anda dan ikut terhapus bersama akun Anda.</li>
+</ul>
+
+<h2>Anak-anak</h2>
+<p>Aplikasi ditujukan untuk pemilik kendaraan dewasa. Data anak hanya ada kalau orang tua mencatatnya sebagai anggota keluarga (nama dan SIM).</p>
+
+<h2>Perubahan kebijakan</h2>
+<p>Kalau kebijakan ini berubah, tanggal berlaku di atas diperbarui dan perubahan penting diberitahukan di dalam aplikasi.</p>
+
+<h2>Kontak</h2>
+<p>Mekanik Gambut · <a href="mailto:naldi.wr@gmail.com">naldi.wr@gmail.com</a></p>
+</main>
+</body>
+</html>

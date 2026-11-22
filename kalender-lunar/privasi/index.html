@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi Kalender Lunar</title>
+<style>
+  :root { --bg: #ffffff; --teks: #1d1b22; --redup: #5c5866; --garis: #e3e0ea; --aksen: #b8860b; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a0e1a; --teks: #ecebf0; --redup: #a9a5b3; --garis: #243049; --aksen: #ffd700; } }
+  body { margin: 0; background: var(--bg); color: var(--teks); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--garis); }
+  p, li { max-width: 68ch; }
+  .redup { color: var(--redup); font-size: .92rem; }
+  .tabel { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--garis); }
+  a { color: var(--aksen); }
+</style>
+</head>
+<body>
+<main>
+<h1>Kebijakan Privasi Kalender Lunar</h1>
+<p class="redup">Berlaku sejak 22 November 2026 · Pengembang: Mekanik Gambut · Kontak: <a href="mailto:naldi.wr@gmail.com">naldi.wr@gmail.com</a></p>
+
+<p>Kalender Lunar adalah aplikasi kalender Masehi dan Imlek (lunar) dengan hari libur, pengingat ulang tahun dan ibadah, kalkulator shio, dan daftar tahun kelahiran shio. Halaman ini menjelaskan data apa yang dipakai aplikasi, di mana disimpan, siapa yang bisa melihatnya, dan cara menghapusnya.</p>
+
+<h2>Ringkasnya</h2>
+<ul>
+  <li>Aplikasi memakai <strong>akun</strong> (email, atau masuk dengan Google) supaya daftar ulang tahun dan pengingat Anda bisa dipulihkan di HP lain.</li>
+  <li>Aplikasi menampilkan <strong>iklan Google AdMob</strong>. Iklan bisa dimatikan sementara lewat kode voucher atau program referal.</li>
+  <li>Kami <strong>tidak menjual data</strong> dan tidak meminta NIK, nomor HP, atau lokasi.</li>
+  <li>Akun dan seluruh datanya bisa dihapus dari dalam aplikasi: <strong>menu samping → Hapus akun</strong>, atau lewat <a href="../hapus-akun/">halaman hapus akun</a>.</li>
+</ul>
+
+<h2>Data yang disimpan</h2>
+<div class="tabel">
+<table>
+  <tr><th>Jenis</th><th>Isinya</th><th>Untuk apa</th></tr>
+  <tr><td>Akun</td><td>Alamat email. Password disimpan oleh Firebase Authentication (kami tidak bisa melihatnya). Kalau Anda memilih <em>Masuk dengan Google</em>, kami hanya menerima nama dan alamat email akun Google itu.</td><td>Masuk, verifikasi email, memulihkan data</td></tr>
+  <tr><td>Ulang tahun &amp; pengingat</td><td>Nama orang yang Anda catat, tanggal (Masehi atau Imlek), kategori, pengaturan pengingat dan alarm (jam, hari, nada).</td><td>Disimpan di HP; salinannya dicadangkan ke server atas nama akun Anda</td></tr>
+  <tr><td>Referal &amp; voucher</td><td>Kode referal yang Anda masukkan (berupa ID akun pemberi kode), masa berlaku dan sumber status bebas iklan. Kode referal Anda sendiri adalah ID akun Anda.</td><td>Membuka masa bebas iklan</td></tr>
+  <tr><td>Pengaturan</td><td>Bahasa, negara hari libur, pengaturan notifikasi, tanda keamanan password.</td><td>Hanya di HP</td></tr>
+  <tr><td>Iklan (AdMob)</td><td>Google AdMob dapat mengumpulkan ID iklan Android, info perangkat, alamat IP, dan interaksi dengan iklan.</td><td>Menampilkan dan mengukur iklan</td></tr>
+  <tr><td>Analitik &amp; keamanan</td><td>Firebase Analytics mencatat pemakaian aplikasi secara umum (ID instalasi, model HP, versi aplikasi, layar yang dibuka). Firebase App Check memeriksa bahwa permintaan datang dari aplikasi asli.</td><td>Memperbaiki aplikasi dan mencegah penyalahgunaan server</td></tr>
+</table>
+</div>
+<p>Izin yang diminta: <strong>notifikasi</strong> dan <strong>alarm tepat waktu</strong> (untuk pengingat), <strong>berjalan saat HP dinyalakan</strong> (untuk memasang ulang pengingat), dan <strong>internet</strong>. Aplikasi tidak meminta izin lokasi, kontak, kamera, atau galeri.</p>
+<p>Untuk mengenali apakah HP memakai DNS pemblokir iklan, aplikasi mencoba menghubungi beberapa alamat iklan umum. Hasilnya hanya dipakai di HP dan tidak dikirim ke kami.</p>
+
+<h2>Di mana data disimpan</h2>
+<ul>
+  <li><strong>Di HP:</strong> penyimpanan internal aplikasi, tidak terlihat aplikasi lain.</li>
+  <li><strong>Di server:</strong> Google Firebase (Authentication, Realtime Database, Cloud Firestore). Setiap akun hanya bisa membaca dan menulis datanya sendiri.</li>
+  <li>Data dikirim lewat koneksi terenkripsi (HTTPS).</li>
+</ul>
+
+<h2>Pihak ketiga</h2>
+<p>Kami memakai layanan Google: Firebase (akun, penyimpanan, analitik, App Check, Remote Config), Google AdMob (iklan), dan Google Calendar API (daftar hari libur nasional; tidak ada data Anda yang dikirim). Pemakaian data oleh Google diatur dalam <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>, termasuk <a href="https://policies.google.com/technologies/partner-sites">cara Google memakai data dari aplikasi mitra</a>. Kami tidak menjual atau menyewakan data kepada siapa pun.</p>
+
+<h2>Berapa lama data disimpan</h2>
+<ul>
+  <li>Data akun, cadangan ulang tahun, dan status referal disimpan selama akun ada, dan dihapus saat akun dihapus.</li>
+  <li>Catatan pemakaian kode voucher (ID akun yang pernah memakai kode) tetap disimpan supaya satu kode tidak bisa dipakai ulang. Isinya hanya ID akun acak, tanpa email atau nama.</li>
+  <li>Kalau orang lain pernah memasukkan kode referal Anda, ID akun Anda tetap tercatat di data referal milik orang tersebut.</li>
+</ul>
+
+<h2>Hak Anda</h2>
+<ul>
+  <li>Melihat dan mengubah daftar ulang tahun kapan saja di aplikasi.</li>
+  <li>Menghapus akun dan seluruh datanya: <strong>menu samping → Hapus akun</strong>. Penghapusan berlaku saat itu juga. Tanpa aplikasi: kirim email dari alamat akun Anda ke <a href="mailto:naldi.wr@gmail.com?subject=Hapus%20akun%20Kalender%20Lunar">naldi.wr@gmail.com</a> dengan judul "Hapus akun Kalender Lunar"; diproses paling lambat 30 hari. Lihat <a href="../hapus-akun/">halaman hapus akun</a>.</li>
+  <li>Mengatur iklan yang dipersonalisasi lewat Setelan HP → Google → Iklan.</li>
+</ul>
+
+<h2>Anak-anak</h2>
+<p>Kalender Lunar ditujukan untuk umum dan tidak ditujukan khusus untuk anak di bawah 13 tahun. Kami tidak dengan sengaja mengumpulkan data anak.</p>
+
+<h2>Perubahan kebijakan</h2>
+<p>Kalau kebijakan ini berubah, tanggal di atas diperbarui dan perubahan penting diumumkan di aplikasi.</p>
+
+<h2>Kontak</h2>
+<p>Pertanyaan tentang privasi: <a href="mailto:naldi.wr@gmail.com">naldi.wr@gmail.com</a> (Mekanik Gambut, Indonesia).</p>
+</main>
+</body>
+</html>
