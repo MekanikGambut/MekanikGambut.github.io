@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mekanik Gambut – Aplikasi Sederhana untuk Rumah, Toko &amp; Bengkel</title>
-  <meta name="description" content="Kumpulan aplikasi Android dan Windows buatan Mekanik Gambut: KalenderLunar, MG POS, MG Player Pro, MG Service, MG DNS, MG ECU Scanner Pro, dan ClipBridge." />
+  <meta name="description" content="Kumpulan aplikasi Android dan Windows buatan Mekanik Gambut: KalenderLunar, MG POS, MG Player Pro, MG Service, MG DnsPro, MG Router, MG Parents, MG ECU Scanner Pro, dan ClipBridge." />
   <meta name="theme-color" content="#0d0d0d" />
   <link rel="icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -177,6 +177,29 @@
     .a-dns      { --accent: #13a8a8; }
     .a-ecu      { --accent: #e67e22; }
     .a-clip     { --accent: #c0a020; }
+    .a-router   { --accent: #e0577f; }
+    .a-parents  { --accent: #3fb68b; }
+
+    .app-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .app-actions a {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      font-size: .82rem; font-weight: 600; padding: 9px 16px; border-radius: 10px;
+      transition: background .2s, border-color .2s;
+    }
+    .app-actions .dl { background: var(--accent); color: #fff; }
+    .app-actions .dl:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+    .app-actions .info { border: 1px solid var(--border); color: var(--white); }
+    .app-actions .info:hover { border-color: var(--accent); }
+    .chip.apk { color: #fff; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+    .announce {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; text-decoration: none;
+      font-size: .82rem; color: var(--text);
+      background: rgba(19,168,168,.1); border: 1px solid rgba(19,168,168,.35);
+      padding: 6px 14px 6px 6px; border-radius: 999px; transition: border-color .2s;
+    }
+    .announce:hover { border-color: #13a8a8; }
+    .announce b { background: #13a8a8; color: #fff; font-size: .7rem; padding: 2px 9px; border-radius: 999px; letter-spacing: .04em; }
 
     /* ── STORY ── */
     .story { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -243,6 +266,7 @@
       <a class="brand" href="#">Mekanik Gambut</a>
       <ul>
         <li><a href="#aplikasi">Aplikasi</a></li>
+        <li><a href="mg-dnspro/">Unduh</a></li>
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
@@ -259,12 +283,13 @@
           Mekanik Gambut membuat aplikasi Android dan Windows yang ringan, bisa jalan tanpa internet,
           dan lahir dari kebutuhan nyata, bukan sekadar fitur.
         </p>
+        <a class="announce" href="mg-dnspro/"><b>BARU</b> MG DnsPro sudah bisa diunduh →</a>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#aplikasi">Lihat semua aplikasi →</a>
           <a class="btn btn-ghost" href="https://youtube.com/@MekanikGambut" target="_blank" rel="noopener">▶ Kanal YouTube</a>
         </div>
         <div class="stats">
-          <div><b>7</b><span>aplikasi dirancang</span></div>
+          <div><b>9</b><span>aplikasi dirancang</span></div>
           <div><b>Android + Windows</b><span>dua platform</span></div>
           <div><b>Offline-first</b><span>tetap jalan tanpa sinyal</span></div>
         </div>
@@ -287,6 +312,7 @@
           <button class="active" data-f="semua">Semua</button>
           <button data-f="android">Android</button>
           <button data-f="windows">Windows</button>
+          <button data-f="unduh">Bisa diunduh</button>
         </div>
 
         <div class="grid">
@@ -365,22 +391,63 @@
             <div class="tech"><span>Kotlin</span><span>Compose</span><span>Sinkron cloud</span></div>
           </article>
 
-          <!-- MG DNS -->
-          <article class="app a-dns" id="mg-dns" data-p="android">
+          <!-- MG DNSPRO -->
+          <article class="app a-dns" id="mg-dns" data-p="android" data-dl="1">
             <div class="app-top">
               <div class="app-icon">🛡️</div>
-              <div><h3>MG DNS</h3><div class="sub">Pengatur DNS Pribadi</div></div>
+              <div><h3>MG DnsPro</h3><div class="sub">DNS Pribadi + Perisai iklan</div></div>
             </div>
-            <div class="chips"><span class="chip soon">Segera hadir</span><span class="chip">Android</span></div>
-            <p class="desc">Pilih DNS tercepat yang benar-benar memblokir iklan, tanpa aplikasi VPN dan tanpa ribet ke menu setelan.</p>
+            <div class="chips"><span class="chip ok">Tersedia</span><span class="chip">Android</span><span class="chip apk">APK v1.12.1</span></div>
+            <p class="desc">Pilih DNS tercepat yang benar-benar memblokir iklan, tanpa ribet ke menu setelan. Otomatis pindah saat DNS melambat atau gagal.</p>
             <ul>
               <li>Uji kecepatan DNS-over-TLS</li>
               <li>Pemeriksaan pemblokiran iklan</li>
-              <li>Otomatis pindah ke DNS tercepat</li>
-              <li>Cadangan saat semua DNS gagal</li>
-              <li>Daftar DNS bisa diperbarui dari URL</li>
+              <li>Otomatis pindah ke DNS terkuat &amp; tercepat</li>
+              <li>Perisai iklan per aplikasi</li>
+              <li>Izin khusus bisa diberikan tanpa PC</li>
+              <li>9 pilihan tampilan, 6 bahasa</li>
             </ul>
             <div class="tech"><span>Kotlin</span><span>Compose</span><span>DNS-over-TLS</span></div>
+            <div class="app-actions">
+              <a class="dl" href="https://github.com/MekanikGambut/MekanikGambut.github.io/releases/download/mgdnspro-v1.12.1/MGDnsPro-1.12.1.apk">⬇ Unduh APK</a>
+              <a class="info" href="mg-dnspro/">Cara pasang &amp; cek keaslian</a>
+            </div>
+          </article>
+
+          <!-- MG ROUTER -->
+          <article class="app a-router" id="mg-router" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">📶</div>
+              <div><h3>MG Router</h3><div class="sub">Atur router toko dari HP</div></div>
+            </div>
+            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Android</span></div>
+            <p class="desc">Satu aplikasi untuk mengatur router MikroTik di beberapa toko: pasang dari nol, atur WiFi, dan pantau dari jauh tanpa membuka Winbox.</p>
+            <ul>
+              <li>Setup awal router dengan template siap pakai</li>
+              <li>WiFi pelanggan dengan password harian</li>
+              <li>Atur perangkat &amp; batas kecepatan</li>
+              <li>Cadangan otomatis sebelum setelan diubah</li>
+              <li>Akses dari jauh lewat Back To Home</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>RouterOS 7 REST API</span></div>
+          </article>
+
+          <!-- MG PARENTS -->
+          <article class="app a-parents" id="mg-parents" data-p="android">
+            <div class="app-top">
+              <div class="app-icon">👨‍👩‍👧</div>
+              <div><h3>MG Parents</h3><div class="sub">Atur &amp; pantau HP anak</div></div>
+            </div>
+            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Android</span></div>
+            <p class="desc">Satu aplikasi, dua mode: HP Orang Tua dan HP Anak. Atur waktu main HP anak dari HP orang tua, secara terbuka tanpa fitur mata-mata.</p>
+            <ul>
+              <li>Kunci HP anak dari jauh</li>
+              <li>Jadwal jam boleh pakai &amp; batas harian</li>
+              <li>Blokir aplikasi tertentu</li>
+              <li>Riwayat &amp; rekap pemakaian aplikasi</li>
+              <li>Telepon selalu bisa dipakai</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Sinkron cloud</span></div>
           </article>
 
           <!-- MG ECU SCANNER PRO -->
@@ -437,8 +504,8 @@
             </p>
             <p>
               Dari situ, kebutuhan nyata di toko, di rumah, dan di bengkel melahirkan aplikasi berikutnya:
-              MG POS untuk usaha keluarga, MG Player Pro dan MG Service untuk di rumah, MG DNS untuk internet yang lebih bersih,
-              serta MG ECU Scanner Pro dan ClipBridge untuk laptop bengkel.
+              MG POS dan MG Router untuk usaha keluarga, MG Player Pro, MG Service, dan MG Parents untuk di rumah,
+              MG DnsPro untuk internet yang lebih bersih, serta MG ECU Scanner Pro dan ClipBridge untuk laptop bengkel.
             </p>
           </div>
           <div class="values">
@@ -501,7 +568,8 @@
         btn.classList.add('active');
         var f = btn.dataset.f;
         document.querySelectorAll('.app').forEach(function (a) {
-          a.classList.toggle('hide', f !== 'semua' && a.dataset.p !== f);
+          var tampil = f === 'semua' || (f === 'unduh' ? a.dataset.dl === '1' : a.dataset.p === f);
+          a.classList.toggle('hide', !tampil);
         });
       });
     });

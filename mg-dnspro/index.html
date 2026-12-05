@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unduh MG DnsPro (APK) – Mekanik Gambut</title>
+  <meta name="description" content="Unduh MG DnsPro, pengatur DNS Pribadi Android dengan pemblokir iklan, Perisai iklan per aplikasi, dan pindah otomatis ke DNS tercepat. APK resmi dari Mekanik Gambut." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="icon" href="../logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:      #d64533;
+      --accent:   #13a8a8;
+      --bg:       #0b0b0c;
+      --bg-2:     #121214;
+      --card:     #17171a;
+      --border:   #26262b;
+      --text:     #e6e6e8;
+      --muted:    #9a9aa2;
+      --white:    #ffffff;
+      --ok:       #5fd38a;
+      --warn:     #f0b34a;
+      --radius:   16px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,11,12,.85);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+    nav img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--red); object-fit: cover; }
+    nav .brand { font-weight: 700; color: var(--white); text-decoration: none; font-size: 1.05rem; }
+    nav .back { margin-left: auto; text-decoration: none; font-size: .86rem; color: var(--muted); font-weight: 500; }
+    nav .back:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 56px 0 48px;
+      background:
+        radial-gradient(600px 300px at 10% 0%, rgba(19,168,168,.25), transparent 70%),
+        radial-gradient(500px 260px at 100% 100%, rgba(19,168,168,.10), transparent 70%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .app-head { display: flex; align-items: center; gap: 18px; }
+    .app-icon {
+      width: 76px; height: 76px; flex-shrink: 0; border-radius: 20px;
+      display: grid; place-items: center; font-size: 2.3rem;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 35%, #000));
+      box-shadow: 0 12px 40px rgba(19,168,168,.3);
+    }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; font-weight: 800; color: var(--white); letter-spacing: -.02em; }
+    .hero .sub { color: var(--muted); font-size: .95rem; }
+    .hero p.lead { color: var(--text); font-size: 1rem; margin-top: 22px; max-width: 640px; }
+
+    .dl {
+      margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      padding: 14px 26px; border-radius: 12px; transition: transform .15s, background .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-dl { background: var(--accent); color: #fff; }
+    .btn-dl:hover { background: #17bcbc; }
+    .btn-dl svg { width: 20px; height: 20px; fill: currentColor; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .82rem; color: var(--muted); }
+    .meta b { color: var(--white); font-weight: 600; }
+
+    /* ── SECTION ── */
+    section.block { padding: 52px 0; }
+    section.block + section.block { border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 700; color: var(--white); margin-bottom: 18px; letter-spacing: -.01em; }
+
+    .features { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px 22px; }
+    .features li { font-size: .9rem; padding-left: 24px; position: relative; }
+    .features li::before {
+      content: ""; position: absolute; left: 2px; top: .5em;
+      width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
+    }
+
+    ol.steps { list-style: none; counter-reset: s; display: grid; gap: 14px; }
+    ol.steps li {
+      counter-increment: s; position: relative; padding: 14px 16px 14px 58px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; font-size: .9rem;
+    }
+    ol.steps li::before {
+      content: counter(s); position: absolute; left: 16px; top: 13px;
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(19,168,168,.15); color: var(--accent); font-weight: 700; font-size: .85rem;
+    }
+    ol.steps b { color: var(--white); }
+    .tip { margin-top: 14px; font-size: .84rem; color: var(--muted); }
+
+    /* ── KEAMANAN ── */
+    .warn {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: rgba(240,179,74,.07); border: 1px solid rgba(240,179,74,.35);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 20px;
+    }
+    .warn .ic { font-size: 1.4rem; line-height: 1.2; }
+    .warn b { color: var(--warn); display: block; margin-bottom: 2px; }
+    .warn span { font-size: .88rem; }
+
+    .hash { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 12px; }
+    .hash small { display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+    .hash .row { display: flex; gap: 10px; align-items: flex-start; }
+    .hash code {
+      flex: 1; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: .8rem;
+      color: var(--white); word-break: break-all; line-height: 1.5;
+    }
+    .copy {
+      font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
+      background: transparent; color: var(--accent); border: 1px solid rgba(19,168,168,.4);
+      border-radius: 8px; padding: 4px 10px;
+    }
+    .copy:hover { background: rgba(19,168,168,.12); }
+    .hash p { font-size: .8rem; color: var(--muted); margin-top: 8px; }
+
+    ol.check { margin: 18px 0 0 20px; display: grid; gap: 8px; font-size: .9rem; }
+    ol.check b { color: var(--white); }
+    code.k { font-family: ui-monospace, Consolas, monospace; font-size: .82em; background: var(--bg-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+
+    .ver { font-size: .88rem; }
+    .ver p + p { margin-top: 6px; }
+    .ver a { color: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; background: var(--bg-2); }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer p { font-size: .78rem; color: var(--muted); }
+    footer p b { color: var(--red); font-weight: 600; }
+    footer a { color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <img src="../logo.png" alt="" />
+      <a class="brand" href="../">Mekanik Gambut</a>
+      <a class="back" href="../#aplikasi">← Semua aplikasi</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="app-head">
+        <div class="app-icon">🛡️</div>
+        <div>
+          <h1>MG DnsPro</h1>
+          <div class="sub">Pengatur DNS Pribadi + Perisai iklan · Android</div>
+        </div>
+      </div>
+      <p class="lead">
+        Pilih DNS tercepat yang benar-benar memblokir iklan, lalu biarkan MG DnsPro yang menjaganya:
+        otomatis pindah saat DNS melambat atau gagal, dan Perisai menahan iklan di aplikasi pilihan.
+      </p>
+
+      <div class="dl">
+        <a class="btn btn-dl" id="unduh"
+           href="https://github.com/MekanikGambut/MekanikGambut.github.io/releases/download/mgdnspro-v1.12.1/MGDnsPro-1.12.1.apk">
+          <svg viewBox="0 0 24 24"><path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
+          Unduh APK
+        </a>
+        <div class="meta">
+          <span>Versi <b>1.12.1</b></span>
+          <span><b>7,6 MB</b></span>
+          <span>Android <b>9</b> ke atas</span>
+          <span>Rilis <b>5 Desember 2026</b></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Fitur</h2>
+        <ul class="features">
+          <li>DNS Pribadi pemblokir iklan, gratis</li>
+          <li>Uji kecepatan DNS-over-TLS</li>
+          <li>Pemeriksaan pemblokiran iklan tiap DNS</li>
+          <li>Mode otomatis: pindah ke DNS terkuat &amp; tercepat</li>
+          <li>Perisai iklan per aplikasi (VPN lokal di HP)</li>
+          <li>Cadangan saat semua DNS gagal</li>
+          <li>Daftar DNS bisa diperbarui dari URL</li>
+          <li>Izin khusus bisa diberikan tanpa PC</li>
+          <li>9 pilihan tampilan</li>
+          <li>6 bahasa: Indonesia, Inggris, Melayu, Thai, Vietnam, Mandarin</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Cara memasang</h2>
+        <ol class="steps">
+          <li>Ketuk <b>Unduh APK</b> di atas, lalu buka file <b>MGDnsPro-1.12.1.apk</b> dari notifikasi unduhan atau folder Download.</li>
+          <li>Kalau HP meminta, izinkan <b>pasang aplikasi dari sumber ini</b> untuk browser atau pengelola file yang Anda pakai, lalu kembali dan ketuk <b>Instal</b>.</li>
+          <li>Buka MG DnsPro dan ikuti panduan di layar. Untuk mengganti DNS otomatis, aplikasi meminta satu izin khusus; pilih cara <b>Tanpa PC</b> dan ikuti langkahnya.</li>
+        </ol>
+        <p class="tip">
+          Sudah memakai MG DNS atau MG DnsPro versi resmi sebelumnya? Cukup pasang versi baru di atasnya.
+          Setelan dan izin tetap tersimpan, tidak perlu uninstall.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="keamanan">
+      <div class="wrap">
+        <h2>Pastikan file Anda asli</h2>
+
+        <div class="warn">
+          <div class="ic">⚠️</div>
+          <div>
+            <b>Pasang hanya dari halaman ini.</b>
+            <span>MG DnsPro meminta izin yang kuat untuk mengatur DNS dan VPN. Salinan yang dibagikan di tempat lain bisa saja sudah disusupi.</span>
+          </div>
+        </div>
+
+        <div class="hash">
+          <small>SHA-256 file MGDnsPro-1.12.1.apk</small>
+          <div class="row">
+            <code id="sha-apk">5b49495ffcfa633d44819d280bbda02bad63bc1e481478499c65e1b55b292193</code>
+            <button class="copy" data-copy="sha-apk">Salin</button>
+          </div>
+          <p>Berubah di setiap versi.</p>
+        </div>
+
+        <div class="hash">
+          <small>SHA-256 sertifikat penanda tangan (kunci rilis)</small>
+          <div class="row">
+            <code id="sha-cert">46:E5:04:FF:E8:9D:D8:25:B8:16:BE:49:87:D8:97:03:07:98:38:A5:33:0B:92:DF:04:44:E8:84:1F:5B:4F:A0</code>
+            <button class="copy" data-copy="sha-cert">Salin</button>
+          </div>
+          <p>Selalu sama untuk semua versi resmi.</p>
+        </div>
+
+        <ol class="check">
+          <li>Cocokkan SHA-256 file yang Anda unduh dengan angka di atas. Di Windows: <code class="k">Get-FileHash MGDnsPro-1.12.1.apk -Algorithm SHA256</code>; di HP: aplikasi pemeriksa hash apa pun.</li>
+          <li>Setelah terpasang, buka <b>Setelan › Tentang › Keaslian aplikasi</b>. Harus tertulis <b>Resmi</b>, dan sidik jarinya sama dengan sertifikat di atas.</li>
+          <li>Jangan memberi izin khusus atau menyalakan Debug nirkabel untuk MG DnsPro yang tidak lolos langkah 1–2.</li>
+          <li>Kalau aplikasi menampilkan layar <b>"Aplikasi ini bukan versi resmi"</b>: hapus, lalu pasang ulang dari halaman ini.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap ver">
+        <h2>Versi</h2>
+        <p><b>1.12.1</b> · 5 Desember 2026 · perbaikan kecil tampilan Tentang pengembang.</p>
+        <p>Pertanyaan atau kendala saat memasang? Hubungi lewat <a href="../#kontak">halaman kontak</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2025–2026 <b>Mekanik Gambut</b> · Made with ❤️ in Indonesia</p>
+      <p><a href="../">mekanikgambut.github.io</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = document.getElementById(btn.dataset.copy).textContent.trim();
+        var done = function () {
+          btn.textContent = 'Tersalin';
+          setTimeout(function () { btn.textContent = 'Salin'; }, 1500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var t = document.createElement('textarea');
+          t.value = text; document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(t);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
