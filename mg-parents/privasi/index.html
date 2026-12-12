@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi MG Parents</title>
+<style>
+  :root { --bg: #ffffff; --teks: #1d1b22; --redup: #5c5866; --garis: #e3e0ea; --aksen: #c8372f; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121116; --teks: #ecebf0; --redup: #a9a5b3; --garis: #2c2a33; --aksen: #ff6a5f; } }
+  body { margin: 0; background: var(--bg); color: var(--teks); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--garis); }
+  p, li { max-width: 68ch; }
+  .redup { color: var(--redup); font-size: .92rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--garis); }
+  a { color: var(--aksen); }
+</style>
+</head>
+<body>
+<main>
+<h1>Kebijakan Privasi MG Parents</h1>
+<p class="redup">Berlaku sejak 12 Desember 2026 · Pengembang: Mekanik Gambut · Kontak: <a href="mailto:naldi.wr@gmail.com">naldi.wr@gmail.com</a></p>
+
+<p>MG Parents adalah aplikasi kontrol orang tua. Aplikasi yang sama dipasang di dua HP: <strong>HP Orang Tua</strong> untuk mengatur, dan <strong>HP Anak</strong> yang diatur. Halaman ini menjelaskan data apa yang dikumpulkan, untuk apa, siapa yang bisa melihatnya, berapa lama disimpan, dan cara menghapusnya.</p>
+
+<h2>Ringkasnya</h2>
+<ul>
+  <li>MG Parents bekerja <strong>secara terbuka</strong>: HP anak selalu menampilkan notifikasi "HP ini diatur orang tua", ikon aplikasi tidak disembunyikan, dan sebelum HP anak dipasangkan, layar persetujuan menjelaskan semua data yang dikirim.</li>
+  <li>Data dari HP anak <strong>hanya bisa dilihat akun orang tua</strong> yang memasangkannya.</li>
+  <li>MG Parents <strong>tidak</strong> mengambil lokasi, kontak, SMS/chat, foto/video, suara, isi layar, atau riwayat browser.</li>
+  <li>Tidak ada iklan, tidak ada SDK analitik, dan data <strong>tidak dijual</strong>.</li>
+  <li>Akun dan semua datanya bisa dihapus dari dalam aplikasi: <em>Pengaturan → Akun → Hapus akun</em>.</li>
+</ul>
+
+<h2>Data dari HP orang tua</h2>
+<table>
+  <tr><th>Jenis</th><th>Isinya</th></tr>
+  <tr><td>Akun</td><td>Alamat email. Kata sandi disimpan oleh Firebase Authentication; kami tidak bisa melihatnya.</td></tr>
+  <tr><td>PIN orang tua</td><td>Hanya sidiknya (hash), bukan PIN aslinya. Dipakai untuk membuka HP anak sementara dan membuka menu pengaturan di HP anak.</td></tr>
+  <tr><td>Pengaturan untuk HP anak</td><td>Jadwal jam pakai, hari libur, jam belajar, batas harian dan per aplikasi, aplikasi yang diblokir atau selalu boleh, perintah kunci/buka, izin sementara, jawaban permintaan tambahan waktu, dan pesan singkat untuk anak.</td></tr>
+</table>
+
+<h2>Data dari HP anak</h2>
+<table>
+  <tr><th>Jenis</th><th>Isinya</th><th>Disimpan</th></tr>
+  <tr><td>Identitas HP</td><td>Nama anak (diisi saat memasangkan), model HP, versi Android, versi aplikasi. ID HP adalah ID anonim acak dari Firebase; <strong>tanpa</strong> IMEI, nomor seri, nomor telepon, atau ID iklan.</td><td>Selama HP terpasang</td></tr>
+  <tr><td>Status</td><td>Waktu terakhir online, persen baterai dan status mengisi daya, aplikasi yang sedang dibuka, total pemakaian hari ini, status kunci, status izin MG Parents, selisih jam HP terhadap jam server.</td><td>Selama HP terpasang (ditimpa terus)</td></tr>
+  <tr><td>Riwayat aplikasi</td><td>Aplikasi apa yang dibuka dan kapan.</td><td>14 hari</td></tr>
+  <tr><td>Pemakaian</td><td>Rekap harian lama pemakaian per aplikasi.</td><td>30 hari</td></tr>
+  <tr><td>Daftar aplikasi</td><td>Nama, nama paket, ikon, dan waktu pasang aplikasi yang terpasang (agar orang tua bisa memilih yang diblokir atau dibatasi).</td><td>Selama HP terpasang</td></tr>
+  <tr><td>Permintaan &amp; pesan</td><td>Permintaan tambahan waktu (berapa menit dan alasan yang ditulis anak) dan waktu pesan orang tua ditandai sudah dibaca.</td><td>Permintaan terakhir saja</td></tr>
+</table>
+<p>Semua data ini dipakai <strong>hanya</strong> untuk menjalankan aturan yang ditetapkan orang tua dan menampilkannya di HP orang tua.</p>
+
+<h2>Yang tidak pernah dikumpulkan</h2>
+<p>Lokasi, kontak, log panggilan, SMS dan isi chat, foto, video, rekaman suara, isi layar atau tangkapan layar, riwayat browser dan situs yang dibuka, serta ketikan keyboard. Aplikasi telepon selalu bisa dipakai, juga saat HP terkunci.</p>
+
+<h2>Izin Android di HP anak</h2>
+<ul>
+  <li><strong>Akses penggunaan</strong>: mengetahui aplikasi yang sedang dibuka dan lama pemakaiannya.</li>
+  <li><strong>Tampil di atas aplikasi lain</strong>: menampilkan layar kunci dan layar "aplikasi diblokir".</li>
+  <li><strong>Notifikasi</strong> dan <strong>layanan latar depan</strong>: notifikasi tetap "HP ini diatur orang tua" selama pengawasan aktif.</li>
+  <li><strong>Mulai saat HP menyala</strong>: menghidupkan lagi perlindungan setelah HP dinyalakan ulang.</li>
+  <li><strong>Pengecualian optimasi baterai</strong> (opsional, diatur sendiri lewat Pengaturan Android): agar perlindungan tidak dihentikan sistem.</li>
+</ul>
+<p>MG Parents tidak memakai admin perangkat dan bisa dicopot seperti aplikasi biasa.</p>
+
+<h2>Di mana data disimpan &amp; siapa yang bisa melihatnya</h2>
+<ul>
+  <li><strong>Server:</strong> Google Firebase (Authentication dan Firestore), lokasi <strong>Jakarta (asia-southeast2)</strong>, dikirim lewat koneksi terenkripsi (HTTPS). Aturan keamanan di server memastikan setiap orang tua hanya bisa membaca HP anak miliknya, dan HP anak hanya bisa membaca pengaturannya sendiri.</li>
+  <li><strong>Di HP:</strong> pengaturan terakhir disimpan di penyimpanan internal aplikasi supaya aturan tetap berjalan saat offline. Backup otomatis Android dimatikan.</li>
+  <li>Kami (pengembang) tidak membuka data pengguna kecuali diminta pengguna untuk membantu masalah teknis atau menghapus akun.</li>
+</ul>
+
+<h2>Pihak ketiga</h2>
+<p>Satu-satunya layanan pihak ketiga adalah Google Firebase sebagai pemroses data (penyimpanan dan login). <a href="https://policies.google.com/privacy">Kebijakan privasi Google</a> berlaku untuk layanan tersebut. Tidak ada SDK iklan atau analitik, dan data tidak dibagikan ke pihak lain.</p>
+
+<h2>Cara menghapus data</h2>
+<ul>
+  <li><strong>Satu HP anak:</strong> di HP orang tua buka detail anak → <em>Hapus HP ini</em>; atau di HP anak buka <em>Mode Orang Tua (PIN) → Putuskan</em>. Semua data HP itu di server langsung dihapus dan pengawasan berhenti.</li>
+  <li><strong>Seluruh akun:</strong> di HP orang tua buka <em>Pengaturan → Akun → Hapus akun</em>. Akun login, PIN, dan semua HP anak beserta datanya dihapus. Tidak bisa dibatalkan.</li>
+  <li><strong>Tanpa aplikasi:</strong> lihat <a href="../hapus-akun/">cara menghapus akun lewat email</a>.</li>
+</ul>
+
+<h2>Anak-anak</h2>
+<p>Akun MG Parents hanya dibuat oleh orang tua (dewasa). HP anak tidak membuat akun email; HP anak dipasangkan oleh orang tua dengan kode sekali pakai. Sebelum dipasangkan, layar persetujuan di HP anak menjelaskan data yang dikirim, untuk apa, dan cara melepas pengawasan, dan kami menganjurkan orang tua membacanya bersama anak. Data anak tidak dipakai untuk iklan atau tujuan lain di luar kontrol orang tua.</p>
+
+<h2>Perubahan kebijakan</h2>
+<p>Kalau kebijakan ini berubah, tanggal berlaku di atas diperbarui dan perubahan penting diberitahukan di dalam aplikasi.</p>
+
+<h2>Kontak</h2>
+<p>Mekanik Gambut · <a href="mailto:naldi.wr@gmail.com">naldi.wr@gmail.com</a></p>
+</main>
+</body>
+</html>
