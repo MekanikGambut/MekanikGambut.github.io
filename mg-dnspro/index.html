@@ -144,6 +144,26 @@
     .ver { font-size: .88rem; }
     .ver p + p { margin-top: 6px; }
     .ver a { color: var(--accent); }
+    .ver .intro { color: var(--muted); margin-bottom: 16px; }
+
+    /* ── RIWAYAT RILIS ── */
+    ol.rilis { list-style: none; display: grid; gap: 12px; }
+    ol.rilis > li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .rv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+    .rv b { color: var(--white); font-size: 1rem; }
+    .rv time { color: var(--muted); font-size: .8rem; }
+    .rv .new {
+      font-size: .68rem; font-weight: 600; color: var(--accent); align-self: center;
+      border: 1px solid rgba(19,168,168,.45); border-radius: 999px; padding: 0 8px;
+    }
+    ol.rilis ul { margin: 8px 0 0 18px; display: grid; gap: 4px; font-size: .86rem; }
+    ol.rilis ul b { color: var(--white); font-weight: 600; }
+    details.lama { margin-top: 14px; }
+    details.lama summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; width: fit-content; }
+    details.lama ol.rilis { margin-top: 10px; }
+    .ver .kontak { margin-top: 18px; }
+    .meta a { color: var(--accent); text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
 
     footer { border-top: 1px solid var(--border); padding: 28px 0; background: var(--bg-2); }
     footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -193,6 +213,7 @@
           <span><b>7,7 MB</b></span>
           <span>Android <b>9</b> ke atas</span>
           <span>Rilis <b>16 Desember 2026</b></span>
+          <a href="#riwayat">Riwayat rilis</a>
         </div>
       </div>
     </div>
@@ -273,13 +294,104 @@
       </div>
     </section>
 
-    <section class="block">
+    <section class="block" id="riwayat">
       <div class="wrap ver">
-        <h2>Versi</h2>
-        <p><b>1.13.1</b> · 16 Desember 2026 · baru: <b>Browser Bersih</b> (Premium) untuk membuka tautan dari media sosial dan aplikasi lain tanpa pop-up, tab iklan, dan pindah halaman otomatis. Bisa dijadikan browser bawaan atau dipilih lewat Bagikan. Mode DNS otomatis kini juga menilai pemblokiran iklan pop-up. Bisa dipasang langsung di atas versi lama, setelan dan akun tetap.</p>
-        <p><b>1.12.2</b> · 5 Desember 2026 · perapian di balik layar; fitur dan tampilan sama dengan 1.12.1. Bisa dipasang langsung di atas versi lama, setelan dan akun tetap.</p>
-        <p><b>1.12.1</b> · 5 Desember 2026 · perbaikan kecil tampilan Tentang pengembang.</p>
-        <p>Pertanyaan atau kendala saat memasang? Hubungi lewat <a href="../#kontak">halaman kontak</a>.</p>
+        <h2>Riwayat rilis</h2>
+        <p class="intro">Setiap versi bisa dipasang langsung di atas versi sebelumnya; setelan dan akun tetap tersimpan. Sampai versi 1.11.0 aplikasi ini bernama MG DNS.</p>
+        <ol class="rilis">
+          <li>
+            <div class="rv"><b>1.13.1</b><time datetime="2026-12-16">16 Desember 2026</time><span class="new">Terbaru</span></div>
+            <ul>
+              <li>Baru: <b>Browser Bersih</b> (Premium) untuk membuka tautan dari media sosial dan aplikasi lain tanpa pop-up, tab iklan, dan pindah halaman otomatis.</li>
+              <li>Situs iklan pop-up yang dikenal (lebih dari 70 ribu domain, daftarnya diperbarui otomatis) diberi peringatan sebelum dibuka.</li>
+              <li>Bisa dijadikan browser bawaan, atau dipilih lewat menu Bagikan pada tautan.</li>
+              <li>Mode DNS otomatis kini juga menilai seberapa banyak iklan pop-up yang diblokir tiap DNS.</li>
+              <li>Tip di Beranda untuk aplikasi yang masih membuka tautan di browsernya sendiri.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="rv"><b>1.12.2</b><time datetime="2026-12-05">5 Desember 2026</time></div>
+            <ul>
+              <li>Perapian di balik layar; fitur dan tampilan sama dengan 1.12.1.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="rv"><b>1.12.1</b><time datetime="2026-12-05">5 Desember 2026</time></div>
+            <ul>
+              <li>Versi pertama yang tersedia di halaman unduhan ini.</li>
+              <li>Perbaikan kecil tampilan Tentang pengembang.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="rv"><b>1.12.0</b><time datetime="2026-11-24">24 November 2026</time></div>
+            <ul>
+              <li>Nama aplikasi menjadi <b>MG DnsPro</b>.</li>
+              <li>Pemeriksaan keaslian: Setelan › Tentang › Keaslian aplikasi menampilkan status dan sidik jari, dan salinan aplikasi yang diubah orang lain diblokir.</li>
+              <li>Perlindungan Premium, referral, dan voucher di server diperketat.</li>
+              <li>Sesi login dan status Premium tidak lagi ikut cadangan cloud.</li>
+              <li>Tampilan baru Tentang pengembang dengan animasi perisai.</li>
+            </ul>
+          </li>
+        </ol>
+        <details class="lama">
+          <summary>Versi sebelumnya (1.4.1 – 1.11.0)</summary>
+          <ol class="rilis">
+            <li>
+              <div class="rv"><b>1.11.0</b><time datetime="2026-11-21">21 November 2026</time></div>
+              <ul>
+                <li>Layar Masuk baru, warnanya mengikuti tampilan pilihan.</li>
+                <li>Password akun baru minimal 8 karakter dan tidak boleh mudah ditebak.</li>
+                <li>Peringatan untuk password lemah, dan menu Ganti password di layar Akun.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.10.0</b><time datetime="2026-11-21">21 November 2026</time></div>
+              <ul>
+                <li>Izin khusus bisa diberikan otomatis <b>Tanpa PC</b> lewat Debug nirkabel di HP sendiri; kode penyambungan diketik langsung dari notifikasi.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.9.0</b><time datetime="2026-11-09">9 November 2026</time></div>
+              <ul>
+                <li>9 pilihan tampilan, bisa diganti di Setelan.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.8.0</b><time datetime="2026-11-08">8 November 2026</time></div>
+              <ul>
+                <li>Voucher berlaku satu kali per HP dan per akun.</li>
+                <li>Kode voucher yang diketik dengan huruf kecil juga diterima.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.7.0</b><time datetime="2026-11-08">8 November 2026</time></div>
+              <ul>
+                <li>Masa coba Perisai tercatat per HP, sehingga tidak berulang setelah uninstall atau ganti akun.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.6.0</b><time datetime="2026-11-08">8 November 2026</time></div>
+              <ul>
+                <li>Masa coba Perisai 7 hari dihitung sejak Perisai pertama kali aktif, bukan sejak akun dibuat.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.5.0</b><time datetime="2026-11-08">8 November 2026</time></div>
+              <ul>
+                <li>Panduan izin khusus bertahap: Tanpa PC, Pakai PC, atau Root, dengan tombol langsung ke setelan dan perintah siap salin.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rv"><b>1.4.1</b><time datetime="2026-11-08">8 November 2026</time></div>
+              <ul>
+                <li>Versi awal yang tercatat: DNS Pribadi pemblokir iklan dengan mode otomatis (memilih DNS yang paling kuat memblokir iklan, lalu yang tercepat) dan pindah sendiri saat DNS bermasalah.</li>
+                <li>Perisai iklan per aplikasi, akun, referral, dan voucher Premium.</li>
+                <li>Tampilan dalam 6 bahasa.</li>
+              </ul>
+            </li>
+          </ol>
+        </details>
+        <p class="kontak">Pertanyaan atau kendala saat memasang? Hubungi lewat <a href="../#kontak">halaman kontak</a>.</p>
       </div>
     </section>
 
