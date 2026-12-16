@@ -70,6 +70,16 @@
     .hero .sub { color: var(--muted); font-size: .95rem; }
     .hero p.lead { color: var(--text); font-size: 1rem; margin-top: 22px; max-width: 640px; }
 
+    /* Animasi layar Tentang aplikasi (../anim/mg-anim.js) */
+    .hero-anim {
+      margin-top: 26px; max-width: 640px; height: 200px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .hero-anim canvas {
+      display: block; width: 100%; height: 100%; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+
     .dl {
       margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
@@ -201,6 +211,7 @@
         otomatis pindah saat DNS melambat atau gagal, Perisai menahan iklan di aplikasi pilihan,
         dan Browser Bersih membuka tautan tanpa pop-up.
       </p>
+      <div class="hero-anim"><canvas class="mg-anim" data-anim="dns" role="img" aria-label="Animasi perisai: permintaan DNS mengalir, iklan ditangkis dan yang aman lolos" title="Ketuk perisai untuk mempercepat uji"></canvas></div>
 
       <div class="dl">
         <a class="btn btn-dl" id="unduh"
@@ -423,5 +434,6 @@
       });
     });
   </script>
+  <script src="../anim/mg-anim.js" defer></script>
 </body>
 </html>

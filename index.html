@@ -157,7 +157,7 @@
     .chip.priv { color: #b9b9c4; border-color: rgba(185,185,196,.3);  background: rgba(185,185,196,.06); }
     .app p.desc { font-size: .86rem; margin-top: 14px; color: var(--text); }
     .app ul {
-      list-style: none; margin-top: 14px; display: grid; gap: 6px; flex: 1;
+      list-style: none; margin-top: 14px; display: grid; gap: 6px; flex: 1; align-content: start;
     }
     .app li { font-size: .8rem; padding-left: 22px; position: relative; color: var(--text); }
     .app li::before {
@@ -179,6 +179,22 @@
     .a-clip     { --accent: #c0a020; }
     .a-router   { --accent: #e0577f; }
     .a-parents  { --accent: #3fb68b; }
+
+    /* Animasi layar Tentang tiap aplikasi (anim/mg-anim.js) */
+    .app::before { z-index: 2; }
+    .app-anim {
+      position: relative; height: 200px; margin: -22px -22px 18px;
+      background: var(--bg-2); border-bottom: 1px solid var(--border);
+    }
+    .app-anim canvas {
+      display: block; width: 100%; height: 100%; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    .grup {
+      margin: 40px 0 16px; font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .grup-blok.hide { display: none; }
 
     .app-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .app-actions a {
@@ -305,7 +321,7 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Aplikasi Kami</h2>
-          <p>Semua aplikasi yang sedang dan sudah dirancang. Setiap aplikasi punya tautan kembali ke halaman ini di menu <b>Tentang</b>.</p>
+          <p>Semua aplikasi yang sedang dan sudah dirancang. Gambar bergerak di kartu aplikasi Android adalah animasi layar <b>Tentang</b> di aplikasinya; ketuk gambarnya untuk mencoba. Menu Tentang di setiap aplikasi juga punya tautan kembali ke halaman ini.</p>
         </div>
 
         <div class="filters" role="group" aria-label="Saring aplikasi">
@@ -317,82 +333,9 @@
 
         <div class="grid">
 
-          <!-- KALENDER LUNAR -->
-          <article class="app a-kalender" id="kalenderlunar" data-p="android">
-            <div class="app-top">
-              <div class="app-icon">🗓️</div>
-              <div><h3>KalenderLunar</h3><div class="sub">Kalender Imlek &amp; Gregorian</div></div>
-            </div>
-            <div class="chips"><span class="chip ok">Tersedia</span><span class="chip">Android</span></div>
-            <p class="desc">Berawal dari susahnya membaca penanggalan Mandarin. Kalender ganda yang praktis untuk keluarga.</p>
-            <ul>
-              <li>Tanggal Imlek &amp; Gregorian berdampingan</li>
-              <li>Pengingat ulang tahun</li>
-              <li>Hari libur nasional</li>
-              <li>Kalkulator shio &amp; zodiak Tionghoa</li>
-            </ul>
-            <div class="tech"><span>Kotlin</span><span>Jetpack Compose</span></div>
-          </article>
-
-          <!-- MG POS -->
-          <article class="app a-pos" id="mg-pos" data-p="android">
-            <div class="app-top">
-              <div class="app-icon">🧾</div>
-              <div><h3>MG POS</h3><div class="sub">Kasir · Stok · Keuangan</div></div>
-            </div>
-            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Android</span></div>
-            <p class="desc">Lahir dari toko pupuk keluarga: satu aplikasi untuk kasir, gudang, dan pembukuan, tetap jalan tanpa internet.</p>
-            <ul>
-              <li>Kasir cepat &amp; cetak struk</li>
-              <li>Stok opname, transfer &amp; pecah stok</li>
-              <li>Pembelian, retur, dan supplier</li>
-              <li>Hutang &amp; piutang pelanggan</li>
-              <li>Laporan penjualan &amp; analisa</li>
-              <li>Multi-cabang dengan hak akses</li>
-            </ul>
-            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Room</span><span>Sinkron cloud</span></div>
-          </article>
-
-          <!-- MG PLAYER PRO -->
-          <article class="app a-player" id="mg-player-pro" data-p="android">
-            <div class="app-top">
-              <div class="app-icon">🎧</div>
-              <div><h3>MG Player Pro</h3><div class="sub">Musik · Video · Playlist</div></div>
-            </div>
-            <div class="chips"><span class="chip priv">Pemakaian pribadi</span><span class="chip">Android</span></div>
-            <p class="desc">Pemutar musik dan video untuk keluarga di rumah, di HP maupun tablet, termasuk perangkat tanpa layanan Google.</p>
-            <ul>
-              <li>Putar di latar belakang &amp; layar kunci</li>
-              <li>Pustaka &amp; playlist dengan urutan bebas</li>
-              <li>Simpan untuk diputar offline</li>
-              <li>Mode video &amp; layar penuh</li>
-              <li>Tema warna yang bisa diatur</li>
-            </ul>
-            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Media3</span><span>Tanpa Google Play Services</span></div>
-            <div class="note">Dibuat untuk keluarga sendiri, tidak didistribusikan ke publik.</div>
-          </article>
-
-          <!-- MG SERVICE -->
-          <article class="app a-service" id="mg-service" data-p="android">
-            <div class="app-top">
-              <div class="app-icon">🛵</div>
-              <div><h3>MG Service</h3><div class="sub">Catatan servis kendaraan keluarga</div></div>
-            </div>
-            <div class="chips"><span class="chip soon">Segera hadir</span><span class="chip">Android</span></div>
-            <p class="desc">Buku servis digital untuk motor dan mobil keluarga, lengkap dengan pengingat agar tidak ada jadwal yang terlewat.</p>
-            <ul>
-              <li>Riwayat servis, sparepart, biaya &amp; foto nota</li>
-              <li>Catatan KM &amp; perkiraan sisa umur oli</li>
-              <li>Pengingat SIM, pajak, STNK &amp; ganti oli</li>
-              <li>Satu akun untuk seluruh keluarga</li>
-              <li>Bengkel langganan mencatat lewat scan QR</li>
-              <li>8 pilihan tampilan</li>
-            </ul>
-            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Sinkron cloud</span></div>
-          </article>
-
           <!-- MG DNSPRO -->
           <article class="app a-dns" id="mg-dns" data-p="android" data-dl="1">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="dns" role="img" aria-label="Animasi perisai: permintaan DNS mengalir, iklan ditangkis dan yang aman lolos" title="Ketuk perisai untuk mempercepat uji"></canvas></div>
             <div class="app-top">
               <div class="app-icon">🛡️</div>
               <div><h3>MG DnsPro</h3><div class="sub">DNS Pribadi + Perisai iklan</div></div>
@@ -415,8 +358,87 @@
             </div>
           </article>
 
+          <!-- KALENDER LUNAR -->
+          <article class="app a-kalender" id="kalenderlunar" data-p="android">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="kalender" role="img" aria-label="Animasi langit malam: bulan berganti fase, bintang berkelip, lampion berayun" title="Ketuk langit untuk melihat bintang jatuh"></canvas></div>
+            <div class="app-top">
+              <div class="app-icon">🗓️</div>
+              <div><h3>KalenderLunar</h3><div class="sub">Kalender Imlek &amp; Gregorian</div></div>
+            </div>
+            <div class="chips"><span class="chip ok">Tersedia</span><span class="chip">Android</span></div>
+            <p class="desc">Berawal dari susahnya membaca penanggalan Mandarin. Kalender ganda yang praktis untuk keluarga.</p>
+            <ul>
+              <li>Tanggal Imlek &amp; Gregorian berdampingan</li>
+              <li>Pengingat ulang tahun</li>
+              <li>Hari libur nasional</li>
+              <li>Kalkulator shio &amp; zodiak Tionghoa</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Jetpack Compose</span></div>
+          </article>
+
+          <!-- MG POS -->
+          <article class="app a-pos" id="mg-pos" data-p="android">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="pos" role="img" aria-label="Animasi satu penjualan dari kasir, struk, stok, sampai laporan" title="Ketuk gambar untuk mempercepat"></canvas></div>
+            <div class="app-top">
+              <div class="app-icon">🧾</div>
+              <div><h3>MG POS</h3><div class="sub">Kasir · Stok · Keuangan</div></div>
+            </div>
+            <div class="chips"><span class="chip dev">Dikembangkan</span><span class="chip">Android</span></div>
+            <p class="desc">Lahir dari toko pupuk keluarga: satu aplikasi untuk kasir, gudang, dan pembukuan, tetap jalan tanpa internet.</p>
+            <ul>
+              <li>Kasir cepat &amp; cetak struk</li>
+              <li>Stok opname, transfer &amp; pecah stok</li>
+              <li>Pembelian, retur, dan supplier</li>
+              <li>Hutang &amp; piutang pelanggan</li>
+              <li>Laporan penjualan &amp; analisa</li>
+              <li>Multi-cabang dengan hak akses</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Room</span><span>Sinkron cloud</span></div>
+          </article>
+
+          <!-- MG PLAYER PRO -->
+          <article class="app a-player" id="mg-player-pro" data-p="android">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="player" role="img" aria-label="Animasi piringan hitam berputar dengan equalizer dan not musik" title="Ketuk piringan untuk scratch"></canvas></div>
+            <div class="app-top">
+              <div class="app-icon">🎧</div>
+              <div><h3>MG Player Pro</h3><div class="sub">Musik · Video · Playlist</div></div>
+            </div>
+            <div class="chips"><span class="chip priv">Pemakaian pribadi</span><span class="chip">Android</span></div>
+            <p class="desc">Pemutar musik dan video untuk keluarga di rumah, di HP maupun tablet, termasuk perangkat tanpa layanan Google.</p>
+            <ul>
+              <li>Putar di latar belakang &amp; layar kunci</li>
+              <li>Pustaka &amp; playlist dengan urutan bebas</li>
+              <li>Simpan untuk diputar offline</li>
+              <li>Mode video &amp; layar penuh</li>
+              <li>Tema warna yang bisa diatur</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Media3</span><span>Tanpa Google Play Services</span></div>
+            <div class="note">Dibuat untuk keluarga sendiri, tidak didistribusikan ke publik.</div>
+          </article>
+
+          <!-- MG SERVICE -->
+          <article class="app a-service" id="mg-service" data-p="android">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="service" role="img" aria-label="Animasi dua roda gigi berputar di atas jalan" title="Ketuk roda gigi untuk ngegas mesin"></canvas></div>
+            <div class="app-top">
+              <div class="app-icon">🛵</div>
+              <div><h3>MG Service</h3><div class="sub">Catatan servis kendaraan keluarga</div></div>
+            </div>
+            <div class="chips"><span class="chip soon">Segera hadir</span><span class="chip">Android</span></div>
+            <p class="desc">Buku servis digital untuk motor dan mobil keluarga, lengkap dengan pengingat agar tidak ada jadwal yang terlewat.</p>
+            <ul>
+              <li>Riwayat servis, sparepart, biaya &amp; foto nota</li>
+              <li>Catatan KM &amp; perkiraan sisa umur oli</li>
+              <li>Pengingat SIM, pajak, STNK &amp; ganti oli</li>
+              <li>Satu akun untuk seluruh keluarga</li>
+              <li>Bengkel langganan mencatat lewat scan QR</li>
+              <li>8 pilihan tampilan</li>
+            </ul>
+            <div class="tech"><span>Kotlin</span><span>Compose</span><span>Sinkron cloud</span></div>
+          </article>
+
           <!-- MG ROUTER -->
           <article class="app a-router" id="mg-router" data-p="android">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="router" role="img" aria-label="Animasi router memancarkan WiFi dan mengirim paket data ke empat perangkat" title="Ketuk gambar jaringan untuk mengirim paket data"></canvas></div>
             <div class="app-top">
               <div class="app-icon">📶</div>
               <div><h3>MG Router</h3><div class="sub">Atur router toko dari HP</div></div>
@@ -435,6 +457,7 @@
 
           <!-- MG PARENTS -->
           <article class="app a-parents" id="mg-parents" data-p="android">
+            <div class="app-anim"><canvas class="mg-anim" data-anim="parents" role="img" aria-label="Animasi HP orang tua mengirim perintah kunci dan buka ke HP anak" title="Ketuk gambar untuk mempercepat perintah"></canvas></div>
             <div class="app-top">
               <div class="app-icon">👨‍👩‍👧</div>
               <div><h3>MG Parents</h3><div class="sub">Atur &amp; pantau HP anak</div></div>
@@ -450,6 +473,12 @@
             </ul>
             <div class="tech"><span>Kotlin</span><span>Compose</span><span>Sinkron cloud</span></div>
           </article>
+
+        </div>
+
+        <div class="grup-blok">
+          <h3 class="grup">Aplikasi Windows</h3>
+          <div class="grid">
 
           <!-- MG ECU SCANNER PRO -->
           <article class="app a-ecu" id="mg-ecu-scanner-pro" data-p="windows">
@@ -489,6 +518,7 @@
             <div class="tech"><span>C#</span><span>ASP.NET Core</span><span>SignalR</span></div>
           </article>
 
+          </div>
         </div>
       </div>
     </section>
@@ -572,8 +602,12 @@
           var tampil = f === 'semua' || (f === 'unduh' ? a.dataset.dl === '1' : a.dataset.p === f);
           a.classList.toggle('hide', !tampil);
         });
+        document.querySelectorAll('.grup-blok').forEach(function (g) {
+          g.classList.toggle('hide', !g.querySelector('.app:not(.hide)'));
+        });
       });
     });
   </script>
+  <script src="anim/mg-anim.js" defer></script>
 </body>
 </html>
